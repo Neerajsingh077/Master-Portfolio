@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Neeraj Singh — Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      margin: 0;
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: #1b1a22;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      background: #191821;
+      color: #ffffff;
+      padding: 26px 36px 24px;
+      border-bottom: 5px solid #9583df;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .initials {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: #e8e2ff;
+      color: #201a36;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+    }
+    .mono {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .header-top .mono {
+      color: #d2cce8;
+    }
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+    }
+    h1 em {
+      font-style: normal;
+      color: #b9a9ff;
+    }
+    .role-tag {
+      margin: 10px 0 0;
+      color: #c5bfd8;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .contact-box {
+      text-align: right;
+      font-size: 10.5px;
+      line-height: 1.75;
+      color: #dedae9;
+    }
+    .contact-box span {
+      display: block;
+    }
+
+    .main {
+      padding: 26px 36px 18px;
+      flex: 1;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 11px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e6e2ee;
+      color: #7058d8;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7058d8;
+    }
+    .summary {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #464352;
+    }
+    .exp-card {
+      background: #faf9fc;
+      border: 1px solid #ebe7f3;
+      border-left: 3px solid #7058d8;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .exp-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1b1a22;
+    }
+    .exp-meta {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: #6b667a;
+      text-transform: uppercase;
+    }
+    .exp-place {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #5b45b8;
+      margin-bottom: 8px;
+    }
+    ul.bullets {
+      margin: 0;
+      padding-left: 17px;
+      color: #4a4756;
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+    ul.bullets li + li {
+      margin-top: 4px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .col-card {
+      border: 1px solid #ebe7f3;
+      border-radius: 8px;
+      padding: 13px 14px;
+      background: #ffffff;
+    }
+    .col-card .mono {
+      color: #7058d8;
+      font-size: 8.5px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .col-card h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1b1a22;
+    }
+    .col-card p {
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: #585464;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+    .study-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0edf6;
+    }
+    .study-item:last-child {
+      border-bottom: 0;
+    }
+    .study-item strong {
+      display: block;
+      font-size: 12px;
+      color: #1d1b25;
+      margin-bottom: 2px;
+    }
+    .study-item span {
+      display: block;
+      font-size: 10.5px;
+      color: #5c5868;
+      line-height: 1.45;
+    }
+    .edu-box {
+      background: #f6f4fb;
+      border: 1px solid #e6e0f3;
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #464253;
+    }
+    .edu-box strong {
+      display: block;
+      color: #1d1b25;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .edu-box .mono {
+      color: #7058d8;
+      font-size: 8.5px;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .footer {
+      padding: 13px 36px;
+      border-top: 1px solid #ebe7f3;
+      background: #faf9fc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #7d788a;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="initials">NS</span>
+          <span class="mono">Creative Profile / 2026</span>
+        </div>
+        <span class="mono">CV — 01</span>
+      </div>
+      <div class="name-row">
+        <div>
+          <h1>NEERAJ <em>SINGH.</em></h1>
+          <p class="role-tag">UI/UX Design · Video Editing · Frontend Development</p>
+        </div>
+        <div class="contact-box">
+          <span>neeraj830singh@gmail.com</span>
+          <span>[+91 00000 00000]</span>
+          <span>India · [City / State]</span>
+          <span>[Portfolio URL / LinkedIn]</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <h2 class="section-title">Profile</h2>
+        <p class="summary">
+          Multidisciplinary digital creative building across UI/UX design, video editing, and frontend development. Focused on turning rough ideas into clear, considered, and engaging experiences—whether structuring user flows, finding rhythm in a short-form cut, or implementing responsive interfaces in HTML, CSS, and JavaScript.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="exp-card">
+          <div class="exp-head">
+            <h2>Video Editing Intern</h2>
+            <span class="exp-meta">[Start Month – End Month Year] · 3 Months</span>
+          </div>
+          <div class="exp-place">PGP Creatives · Hyderabad, India</div>
+          <ul class="bullets">
+            <li>Created social media video content with a primary focus on doctor and healthcare-focused client accounts.</li>
+            <li>Supported approximately 5–6 client accounts in a fast-paced production workflow.</li>
+            <li>Edited short-form reels and social-first deliverables using DaVinci Resolve, emphasizing pacing, clarity, and narrative rhythm.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Disciplines &amp; Toolkit</h2>
+        <div class="three-col">
+          <div class="col-card">
+            <span class="mono">01 / Design</span>
+            <h3>UI / UX Design</h3>
+            <p>Information hierarchy, user flows, wireframes, visual systems, typography, spacing, and dashboard layout exploration.</p>
+          </div>
+          <div class="col-card">
+            <span class="mono">02 / Motion</span>
+            <h3>Video Editing</h3>
+            <p>DaVinci Resolve, short-form social content, story rhythm, sound and pacing, social-first edits and sequencing.</p>
+          </div>
+          <div class="col-card">
+            <span class="mono">03 / Code</span>
+            <h3>Frontend Dev</h3>
+            <p>Semantic HTML, modern CSS, responsive layouts, vanilla JavaScript interactions, UI motion, and browser accessibility.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-bottom: 0;">
+        <div class="two-col">
+          <div>
+            <h2 class="section-title">Selected Work &amp; Studies</h2>
+            <div class="study-item">
+              <strong>Pulse — Wellness Dashboard (UI/UX Concept Study)</strong>
+              <span>Self-directed concept exploring calmer data hierarchy, weekly progress tracking, and clean card systems.</span>
+            </div>
+            <div class="study-item">
+              <strong>Healthcare, in Motion (Internship · PGP Creatives)</strong>
+              <span>Short-form social edits for 5–6 doctor-focused client accounts produced in DaVinci Resolve.</span>
+            </div>
+            <div class="study-item">
+              <strong>Nova — Creative Studio Site (Frontend Concept Study)</strong>
+              <span>Responsive landing page study built with HTML, CSS, and JavaScript exploring kinetic type and interaction.</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-title">Education &amp; Details</h2>
+            <div class="edu-box">
+              <strong>[Degree / Qualification Title]</strong>
+              [Institution / University Name]<br />
+              [Start Year – End Year / Status]
+              <span class="mono">Focus Areas</span>
+              Design Systems · Motion Storytelling · Web Fundamentals
+              <span class="mono">Availability</span>
+              [Internship / Full-time / Freelance]
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer mono">
+    <span>Neeraj Singh · India</span>
+    <span>Starter Resume — Replace Bracketed Fields Before Sending</span>
+  </footer>
+</body>
+</html>
