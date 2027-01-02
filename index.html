@@ -58,7 +58,7 @@
     .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; max-width: 780px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: nowrap; margin-top: 0; flex: 0 0 auto; }
     .hero-tagline { font-size: 9px; letter-spacing: .06em; line-height: 1.5; color: #b6b8ad; text-align: right; white-space: nowrap; flex: 0 0 auto; }
-    @media (min-width: 1151px) { .hero-tagline { transform: translateX(190px); } }
+    @media (min-width: 1151px) { .hero-tagline { transform: translateX(clamp(120px, 18.5vw, calc(190px + 2cm))); } }
     .btn { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 100px; padding: 14px 18px; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .25s, background .25s, color .25s, border-color .25s; cursor: pointer; }
     .btn-primary { background: var(--acid); color: #111; border-color: var(--acid); }
     .btn-primary:hover { background: #efffae; transform: translateY(-4px); }
@@ -280,7 +280,7 @@
     }
     .hero h1 {
       font-size: clamp(70px, 10.3vw, 156px);
-      letter-spacing: -.105em;
+      letter-spacing: -.052em;
       line-height: .82;
       text-shadow: 0 12px 55px rgba(0,0,0,.35);
       animation: heroTitleIn 1.05s cubic-bezier(.16,1,.3,1) both;
@@ -326,7 +326,7 @@
     .stat-sub { color: #9a96ab; font: 11px/1.45 var(--body); }
 
     section { padding: 138px 0; }
-    .section-head h2 { letter-spacing: -.09em; }
+    .section-head h2 { letter-spacing: -.045em; line-height: 1.01; word-spacing: .02em; }
     .section-head h2 em { color: #a5a5a5; }
     .section-note { color: #929292; }
     .work-grid { gap: 16px; }
@@ -459,6 +459,7 @@
       .hero::before { background-size: 48px 48px; }
       .hero::after { width: 100vw; height: 100vw; right: -45%; top: 26%; }
       .hero h1 { font-size: clamp(60px,17vw,108px); }
+      .section-head h2 { font-size: clamp(30px, 8.8vw, 44px); line-height: 1.05; letter-spacing: -.035em; word-spacing: .02em; }
       .stats-rail { padding: 22px 0; }
       .stat-cell { padding: 8px 14px; gap: 6px; }
       .stat-cell:first-child, .stat-cell:nth-child(3) { padding-left: 0; }
@@ -833,7 +834,7 @@
     #experience .eyebrow::before { background: #b9a9ff; box-shadow: 0 0 15px rgba(185,169,255,.5); }
     #experience .section-head h2 { color: #fbfaff; }
     #experience .section-head h2 em { color: #b9a9ff; }
-    .dot-gap { display: inline-block; margin-left: .07em; }
+    .dot-gap { display: inline-block; margin-left: .035em; }
     #experience .timeline { border-color: rgba(255,255,255,.15); }
     #experience .timeline-row { border-color: rgba(255,255,255,.13); transition: background .35s, padding .35s; }
     #experience .timeline-row:hover { background: rgba(255,255,255,.045); padding-left: 15px; padding-right: 15px; }
@@ -845,7 +846,7 @@
     .process-section { background: #f0f1f4; color: #22222a; overflow: hidden; }
     .process-section .eyebrow, .process-section .section-note { color: #807e89; }
     .process-section .eyebrow::before { background: #5c83bb; box-shadow: 0 0 14px rgba(92,131,187,.3); }
-    .process-section .section-head h2 { color: #1d1e28; }
+    .process-section .section-head h2 { color: #1d1e28; font-size: clamp(34px, 4.9vw, 68px); line-height: 1.02; letter-spacing: -.045em; word-spacing: .02em; }
     .process-section .section-head h2 em { color: #5c83bb; }
     .process-grid { gap: 13px; border: 0; }
     .process {
@@ -930,6 +931,7 @@
       .lens-panel { padding: 25px; min-height: 280px; }
       #experience { padding: 90px 0 !important; }
       #experience .timeline-row:hover { padding-left: 8px; padding-right: 8px; }
+      .process-section .section-head h2 { font-size: clamp(30px, 8.8vw, 44px); line-height: 1.05; letter-spacing: -.035em; word-spacing: .02em; }
       .process-grid { gap: 10px; }
       .process { padding: 18px 14px 22px; min-height: 190px; }
       .process + .process { padding-left: 14px; }
@@ -1124,7 +1126,10 @@
     .reel-picker-dialog { width:min(960px,calc(100% - 28px)); max-width:960px; max-height:min(88vh,860px); padding:0; border:1px solid rgba(255,255,255,.22); border-radius:16px; color:#f8f6f2; background:#171722; box-shadow:0 35px 120px rgba(0,0,0,.55); }
     .reel-picker-dialog::backdrop { background:rgba(8,8,12,.8); backdrop-filter:blur(10px); }
     .reel-picker-head { margin:20px 0 18px; }
-    .reel-picker-head h3 { margin:0 0 6px; font:600 clamp(24px,3.2vw,34px)/1.05 var(--display); letter-spacing:-.04em; color:#fff; }
+    .reel-picker-title-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .reel-picker-head h3 { margin:0; font:600 clamp(24px,3.2vw,34px)/1.05 var(--display); letter-spacing:-.04em; color:#fff; }
+    .reel-show-more-btn { display:inline-flex; align-items:center; gap:9px; padding:9px 15px; border:1px solid rgba(255,255,255,.28); border-radius:100px; background:rgba(255,255,255,.08); color:#fff; font:9.5px var(--mono); text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease; }
+    .reel-show-more-btn:hover { transform:translateY(-2px); background:#c7b8ff; color:#151221; border-color:#c7b8ff; }
     .reel-picker-head p { margin:0; color:#b8b4c7; font-size:12px; line-height:1.65; }
     .reel-picker-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
     .reel-pick-card { position:relative; display:flex; flex-direction:column; padding:0; border:1px solid rgba(255,255,255,.16); border-radius:12px; overflow:hidden; background:#101119; color:#fff; text-align:left; cursor:pointer; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
@@ -1166,8 +1171,11 @@
     .resume-paper-head .mono { font-size:8px; color:#d2cce8; }
     .resume-paper-mark { color:#9d96b1; font-size:8px; }
     .resume-paper-main { padding:31px 34px 27px; }
+    .resume-identity-row { display:flex; align-items:center; justify-content:space-between; gap:18px; }
     .resume-paper-main h3 { margin:0; font:700 clamp(42px,5vw,62px)/.82 var(--display); letter-spacing:-.09em; color:#1b1a22; }
     .resume-paper-main h3 em { color:#7058d8; font-style:normal; }
+    .resume-photo-ring { flex:0 0 auto; width:clamp(88px,9.6vw,122px); height:clamp(88px,9.6vw,122px); margin-right:clamp(18px,3vw,42px); border-radius:50%; overflow:hidden; background:#fff; border:2px solid rgba(112,88,216,.24); box-shadow:0 8px 20px rgba(36,31,53,.10); }
+    .resume-photo-ring img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 18%; }
     .resume-role { margin:15px 0 20px; color:#777280; font:9px var(--mono); letter-spacing:.09em; }
     .resume-rule { height:1px; background:#e8e5ed; margin-bottom:21px; }
     .resume-paper-grid { display:grid; grid-template-columns:1fr 1fr; gap:23px 20px; }
@@ -1245,6 +1253,7 @@
       .resume-paper-head { padding:17px; }
       .resume-paper-main { padding:26px 22px; }
       .resume-paper-main h3 { font-size:51px; }
+      .resume-photo-ring { width:clamp(80px,24vw,96px); height:clamp(80px,24vw,96px); margin-right:clamp(4px,2.5vw,12px); }
       .resume-paper-grid { gap:18px 13px; }
       .resume-paper-grid strong { font-size:12px; }
       .resume-paper-foot { padding:13px 17px; }
@@ -1575,7 +1584,10 @@
           <div class="resume-preview-card reveal" id="resumeCard">
             <div class="resume-paper-head"><div><span class="resume-initials">NS</span><span class="mono">CREATIVE PROFILE / 2026</span></div></div>
             <div class="resume-paper-main">
-              <h3>NEERAJ<br><em>SINGH.</em></h3>
+              <div class="resume-identity-row">
+                <h3>NEERAJ<br><em>SINGH.</em></h3>
+                <div class="resume-photo-ring"><img src="assets/neeraj_photo.jpg" alt="Neeraj Singh portrait"></div>
+              </div>
               <p class="resume-role">UI/UX DESIGN · VIDEO EDITING · FRONTEND</p>
               <div class="resume-rule"></div>
               <div class="resume-paper-grid">
@@ -1617,9 +1629,10 @@
           <p>Have a project, an opportunity or an interesting idea? Start a conversation. I’m always open to hearing about good work.</p>
           <div class="contact-actions">
             <a class="contact-btn magnetic" href="mailto:neeraj830singh@gmail.com" id="emailLink">Email me <span>↗</span></a>
-            <a class="contact-btn magnetic" href="https://www.instagram.com/tz_neeraj/" target="_blank" rel="noopener noreferrer">Instagram · @tz_neeraj <span>↗</span></a>
             <a class="contact-btn magnetic" href="https://www.linkedin.com/in/neerajsingh007" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
             <a class="contact-btn magnetic" href="https://www.behance.net/neerajsingh195" target="_blank" rel="noopener noreferrer">Behance <span>↗</span></a>
+            <a class="contact-btn magnetic" href="https://github.com/Neerajsingh077" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+            <a class="contact-btn magnetic" href="https://www.instagram.com/tz_neeraj/" target="_blank" rel="noopener noreferrer">Instagram · @tz_neeraj <span>↗</span></a>
           </div>
         </div>
       </div>
@@ -1636,8 +1649,10 @@
     <div class="dialog-shell">
       <div class="dialog-top"><span class="mono">02 / SHOWREEL LIBRARY · 5 INCLUDED REELS</span><button type="button" class="dialog-close" data-close-dialog aria-label="Close reel library">×</button></div>
       <div class="reel-picker-head">
-        <h3 id="reelPickerHeading">Select a reel to play.</h3>
-        <p>Every reel below is packaged directly with this website in <code>assets/reels</code> — pick any client edit to watch it in the player.</p>
+        <div class="reel-picker-title-row">
+          <h3 id="reelPickerHeading">Select a reel to play.</h3>
+          <a class="reel-show-more-btn" href="https://drive.google.com/drive/folders/1MDVf4I4iBPv-QKODhKOaYedx8gQJl21h?usp=drive_link" target="_blank" rel="noopener noreferrer">Show More <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <div class="reel-picker-grid" id="reelPickerGrid"></div>
     </div>
